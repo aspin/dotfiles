@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Use when reviewing someone else's open PR in the current repo — invoked as /pr-review <PR number or URL>, or when asked to review a colleague's pull request, or to check/validate your own pending (draft) or submitted review comments on a PR.
+description: Use when reviewing someone else's open PR in the current repo — invoked as /pr-review <PR number or URL>, or when asked to review a colleague's pull request, or to check/validate your own pending (draft) or submitted review comments on a PR. `--pending` checks only your pending comments, with no full review.
 ---
 
 # PR Review
@@ -16,6 +16,16 @@ Two deliverables:
 ## Execution model
 
 Same as `code-review-checklist`: the review itself always runs in a fresh subagent (the main conversation may be biased; a fresh-context reviewer judges the diff the way an external reviewer will). The main session does the setup (worktree, comment fetching) and relays the subagent's report **as-is** — no pre-filtering or softening.
+
+## Pending-comments mode (`--pending`)
+
+Invoked as `/pr-review <N> --pending`, or when asked only to check your pending (draft) comments before submitting them. It skips the full review:
+
+- Run steps 1–3, but fetch only source **b** (pending comments). If there are none, say so and stop.
+- Skip steps 4 and 6. Don't read code-review-checklist and don't build the review page.
+- In step 5, the subagent gets only the worktree path, diff range, PR number/title/author and the **comment correctness pass** with the pending comments inlined. It reads the diff and surrounding code only as far as each comment needs. Skip pass step 3 (the cross-check), since there are no review findings.
+- The report is just the `## Your Review Comments` section, all marked `[pending]`.
+- Step 7 is unchanged.
 
 ## Workflow (main session)
 

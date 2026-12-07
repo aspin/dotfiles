@@ -73,27 +73,28 @@ narration comments otherwise.
 
 Pending comments are unsubmitted and invisible to everyone else — they never
 count as external review. Run three fresh human-activity checks, each
-counting items by anyone other than the PR author (bots excluded):
+returning timestamps for anyone other than the PR author (bots excluded):
 
 ```bash
-gh api repos/{owner}/{repo}/pulls/<N>/comments --paginate --jq '[.[] | select(.user.login != "<author>" and .user.type != "Bot")] | length'
+gh api repos/{owner}/{repo}/pulls/<N>/comments --paginate --jq '[.[] | select(.user.login != "<author>" and .user.type != "Bot") | {user: .user.login, created_at}]'
 ```
 
 ```bash
-gh api repos/{owner}/{repo}/pulls/<N>/reviews --paginate --jq '[.[] | select(.user.login != "<author>" and .user.type != "Bot")] | length'
+gh api repos/{owner}/{repo}/pulls/<N>/reviews --paginate --jq '[.[] | select(.user.login != "<author>" and .user.type != "Bot" and .state != "PENDING") | {user: .user.login, state, submitted_at}]'
 ```
 
 ```bash
-gh api repos/{owner}/{repo}/issues/<N>/comments --paginate --jq '[.[] | select(.user.login != "<author>" and .user.type != "Bot")] | length'
+gh api repos/{owner}/{repo}/issues/<N>/comments --paginate --jq '[.[] | select(.user.login != "<author>" and .user.type != "Bot") | {user: .user.login, created_at}]'
 ```
 
-- Commit the round as a **separate commit** with a descriptive message and
-  a plain `git push` — never amend immediately. The revision commit is what
-  you review next.
-- Squash into the base commit only when you ask or at the final pre-merge
-  squash, keeping ONE commit per round of external activity. Re-run the
-  three checks in the same batch as the `--force-with-lease`; any nonzero
-  (including a lone approval) means the squash waits for your go-ahead.
+- During local iteration, create a separate review checkpoint commit without
+  automatically pushing. Local/tuicr review does not count as GitHub PR interaction.
+- At publication, apply monitor-pr Step 5: inspect all three activity sources
+  **since the latest published commit**, rather than using all-history counts.
+  New non-author human interaction means one new revision commit and a plain push.
+  Without new human interaction, fold local checkpoints into the latest published
+  commit and push with `--force-with-lease`. Older reviews alone do not require
+  another new commit; preserve earlier commits frozen by those reviews.
 
 ## Step 4: Delete the addressed pending comments — one by one, never the whole review
 
@@ -102,7 +103,9 @@ gh api repos/{owner}/{repo}/issues/<N>/comments --paginate --jq '[.[] | select(.
 the pending review while the pass is running; a review-level delete based on
 a stale fetch destroys comments written after Step 1 fetched.
 
-Instead, after the fixes are pushed, delete **each handled comment
+For a local-only round, keep the pending comments until publication and record
+which local commit handles them. On the next pass, check that commit before
+reapplying a comment. After publication, delete **each handled comment
 individually** by its GraphQL node id:
 
 ```bash
@@ -135,8 +138,8 @@ only record.
   quote each comment's ask in the report before deleting so you can audit
   the round.
 - If you submit the pending review mid-run, the comments become public
-  submitted threads — stop deleting, handle them as ordinary review
-  feedback (new commits, no amend), and say so.
+  submitted threads — stop deleting and report it. Handle the feedback with
+  the local-iteration/publication distinction in Step 3.
 - PR body edits (if any) follow the repo's PR body rules if it has them and
   preserve any live checkbox state.
 
