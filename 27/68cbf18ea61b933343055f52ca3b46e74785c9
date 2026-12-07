@@ -1,0 +1,31 @@
+agents/skills/iterate-pending-review/SKILL.md
+  s_7330606fc20a66::t_78256f56cd21a8 106-108
+  s_7330606fc20a66::t_cc1fb70daed294 76,79,83,87,141-142
+  s_7330606fc20a66::t_714c80f9e6fff1 90-97
+agents/skills/pr-review/SKILL.md
+  s_238213552a8201::t_845badbae918d4 3,20-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2768cbf18ea61b933343055f52ca3b46e74785c9",
+  "prompts": {},
+  "sessions": {
+    "s_238213552a8201": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9744599e-34db-4ab8-9ccc-cffc7e4569f7",
+        "model": "unknown"
+      },
+      "human_author": "Kevin Chen <kevinjchen94@gmail.com>"
+    },
+    "s_7330606fc20a66": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1d5da-d955-7541-944f-2da41cb93c94",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Kevin Chen <kevinjchen94@gmail.com>"
+    }
+  }
+}
