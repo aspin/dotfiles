@@ -9,6 +9,6 @@ network_access = true
 hooks = true
 
 [tui]
-status_line = ["context-used", "used-tokens", "estimated-thread-cost"]
+status_line = ["git-branch", "context-used", "used-tokens", "estimated-thread-cost", "pull-request-number"]
 vim_mode_default = true
-mouse_scroll_speed = 3
+mouse_scroll_speed = 6

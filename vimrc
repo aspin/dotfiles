@@ -35,6 +35,7 @@ Plug 'google/vim-jsonnet'
 Plug 'udalov/kotlin-vim'
 Plug 'elixir-lang/vim-elixir'
 Plug 'Vimjas/vim-python-pep8-indent'
+Plug 'vim-python/python-syntax'
 Plug 'marijnh/tern_for_vim'
 Plug 'pangloss/vim-javascript'
 Plug 'jelera/vim-javascript-syntax'
@@ -42,6 +43,11 @@ Plug 'flowtype/vim-flow'
 Plug 'mxw/vim-jsx'
 Plug 'rust-lang/rust.vim' 
 Plug 'tomlion/vim-solidity'
+
+let g:python_highlight_func_calls = 1
+let g:python_highlight_builtins = 1
+let g:python_highlight_class_vars = 1
+let g:python_highlight_exceptions = 1
 
 call plug#end()
 
