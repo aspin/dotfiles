@@ -1,0 +1,19 @@
+preferences/com.googlecode.iterm2.plist
+  s_4f9e4ccbfd0f8d::t_8f25f6f4113c65 5-6,8-9,387,404,415,887,964,1322,1392
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "627a67354522171ff745d3e10634594284c25b8d",
+  "prompts": {},
+  "sessions": {
+    "s_4f9e4ccbfd0f8d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "371f2aa3-b905-4725-ad7f-dd25df2b1a56",
+        "model": "unknown"
+      },
+      "human_author": "Kevin Chen <kevinjchen94@gmail.com>"
+    }
+  }
+}
