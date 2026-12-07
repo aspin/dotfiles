@@ -1,0 +1,30 @@
+vimrc
+  s_8f6d98a3417f6c::t_900849f209a1ef 38,47-50
+  s_8f6d98a3417f6c::t_70655397555d48 51
+codex/config.toml
+  s_a499e4ea016b71::t_f007f6565f328b 12,14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8c30455603c5349312b086e84967a84d1e4e8251",
+  "prompts": {},
+  "sessions": {
+    "s_8f6d98a3417f6c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1d5a8-eda3-76f1-9b42-2e6b1883f59d",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Kevin Chen <kevinjchen94@gmail.com>"
+    },
+    "s_a499e4ea016b71": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2b8197e0-96a3-4d66-9155-5bc8bdbf1fa2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Kevin Chen <kevinjchen94@gmail.com>"
+    }
+  }
+}
