@@ -1,0 +1,29 @@
+agents/skills/code-review-checklist/SKILL.md
+  s_238213552a8201::t_c7080db0d28c1b 230-231,233
+  s_238213552a8201::t_c88bf40785e7f5 128-129,131-133,135
+  s_238213552a8201::t_f3cd66d1615e61 232,234
+  s_238213552a8201::t_e3f7a349e3b4a2 235-236
+  s_238213552a8201::t_e32c0ce5ef613b 166
+  s_238213552a8201::t_e4075b607f33ca 130,134,136
+  s_238213552a8201::t_8b071babf53c80 172
+  s_238213552a8201::t_e66b6432288c7e 173
+  s_238213552a8201::t_02591b53039bcd 34
+  s_238213552a8201::t_8e824bece708a8 237-239
+  s_238213552a8201::t_0c9094a4a4cf77 240-242,250,252-254,290,311-318
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9ba9b306a4ad494e4ab7019681c27e77cb551d3b",
+  "prompts": {},
+  "sessions": {
+    "s_238213552a8201": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9744599e-34db-4ab8-9ccc-cffc7e4569f7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Kevin Chen <kevinjchen94@gmail.com>"
+    }
+  }
+}
