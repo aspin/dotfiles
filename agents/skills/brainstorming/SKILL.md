@@ -314,3 +314,7 @@ question about a UI topic isn't automatically a visual question.
 
 If they accept, read `visual-companion.md` in this directory before
 starting the server.
+
+## Local overrides
+
+If `~/.agents/skills-work/brainstorming.md` exists, read it and apply it as additional rules for this skill; where it conflicts with the text above, it wins.

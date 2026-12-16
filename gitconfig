@@ -11,6 +11,8 @@
   path = ~/.gitconfig.local
 [includeIf "gitdir:~/workspace/github.com/aspin/"]
   path = ~/.gitconfig.aspin
+[includeIf "gitdir:~/workspace/github.com/winstonfeng92/"]
+  path = ~/.gitconfig.aspin
 [filter "media"]
   required = true
   clean = git media clean %f
@@ -50,3 +52,6 @@
   gpgSign = true
 [url "ssh://git@github.com"]
 	insteadOf = https://github.com
+[trace2]
+	eventTarget = af_unix:stream:/Users/aspin/.git-ai/internal/daemon/trace2.sock
+	eventNesting = 0

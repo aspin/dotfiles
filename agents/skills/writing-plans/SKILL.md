@@ -141,3 +141,7 @@ After the plan is reviewed, offer execution choice:
 **If Inline Execution chosen:**
 - **REQUIRED SUB-SKILL:** Use superpowers:executing-plans
 - Batch execution with checkpoints for review
+
+## Local overrides
+
+If `~/.agents/skills-work/writing-plans.md` exists, read it and apply it as additional rules for this skill; where it conflicts with the text above, it wins.

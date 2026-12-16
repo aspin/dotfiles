@@ -15,6 +15,17 @@ Never perform this review inline in the main conversation. Dispatch the entire r
 - Give the subagent: the repo/worktree path, the branch or commit range, and the full instructions of this skill (workflow, all review areas, output format). The subagent performs the workflow below and returns the structured review.
 - Present the subagent's review to the user as-is — do not pre-filter or soften findings.
 
+## After the review: apply the fixes without asking
+
+On your own branch, do not stop to ask "should I apply these fixes?". In the same turn as relaying the review:
+
+- Apply every finding that is in scope for this branch: comment verdicts, renames, test gaps, DRY fixes within the diff.
+- Leave out only findings that reach outside the branch (a refactor across other services, a new ticket) or that are facts for the PR body (rollout order, deploy risk). List each left-out item with its reason.
+- Re-run the tests and checks the branch already ran, and fold the fixes into the branch's commit (squash commit before a PR opens; follow the global commit workflow once one is open).
+- Ask first only when a fix changes behavior the user decided, or the findings conflict with each other.
+
+Does not apply under `/pr-review` (someone else's PR): there the review is the deliverable.
+
 ## Setup
 
 `git diff` works from any subdirectory of the repo — no `cd` needed. If a worktree branch is specified, use `git -C <worktree-root>/<repo>/<branch>` to target it without changing the shell CWD.
