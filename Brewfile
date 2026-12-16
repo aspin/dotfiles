@@ -2,6 +2,9 @@
 
 work_machine = ENV["HOMEBREW_WORK_MACHINE"] == "1"
 
+# Take over apps already installed by hand instead of failing on them
+cask_args adopt: true
+
 # CLI
 brew "git"
 brew "wget"
