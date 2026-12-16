@@ -28,7 +28,9 @@ for dir in agents/skills/*(/); do
 done
 
 # Merged rather than linked: Codex writes trust and other state into config.toml
-python3 codex/merge-config.py codex/config.toml
+# pyenv's Python: bare python3 is the system one before prezto sets up pyenv
+pyenv exec pip install --quiet tomlkit
+pyenv exec python codex/merge-config.py codex/config.toml
 
 for hook in claude/hooks/*.py; do
   link $hook ~/.claude/hooks/${hook:t}

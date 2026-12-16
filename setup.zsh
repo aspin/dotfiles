@@ -17,7 +17,6 @@ PATH="/usr/bin:$PATH" PYTHON_BUILD_HOMEBREW_OPENSSL_FORMULA=openssl@3 pyenv inst
 pyenv global 3.11.15
 pyenv exec pip install virtualenv
 pyenv exec pip install virtualenvwrapper
-pyenv exec pip install tomlkit
 
 # Prezto Setup
 git clone --recursive https://github.com/aspin/prezto "${ZDOTDIR:-$HOME}/.zprezto"
@@ -28,6 +27,8 @@ for rcfile in "${ZDOTDIR:-$HOME}"/.zprezto/runcoms/^README.md(.N); do
 done
 
 # Install powerline fonts
+# its install.sh only creates the font folder on Linux
+mkdir -p ~/Library/Fonts
 git clone https://github.com/powerline/fonts ~/powerline-fonts
 (cd ~/powerline-fonts && ./install.sh)
 rm -rf ~/powerline-fonts
