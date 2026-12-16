@@ -52,6 +52,3 @@
   gpgSign = true
 [url "ssh://git@github.com"]
 	insteadOf = https://github.com
-[trace2]
-	eventTarget = af_unix:stream:/Users/aspin/.git-ai/internal/daemon/trace2.sock
-	eventNesting = 0
