@@ -1,0 +1,19 @@
+Brewfile
+  s_ee6c566e330fd9::t_6c3ca94c076093 38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "099e68913692017dd1dba37dcc2c70d102ab9d9c",
+  "prompts": {},
+  "sessions": {
+    "s_ee6c566e330fd9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "32142a72-6a3e-4f70-8eda-9e2423340955",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Kevin Chen <kevinjchen94@gmail.com>"
+    }
+  }
+}
