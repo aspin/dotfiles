@@ -10,6 +10,10 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 HOMEBREW_WORK_MACHINE="${WORK_MACHINE:-}" brew bundle --file=./Brewfile
 # ./packages-ubuntu.sh
 
+# Claude Code: the native build updates itself, unlike the Homebrew cask.
+# Installs to ~/.local/bin on the latest channel.
+curl -fsSL https://claude.ai/install.sh | bash -s latest
+
 # nvm: brew installation is not supported
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.4/install.sh | bash
 

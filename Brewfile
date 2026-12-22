@@ -29,8 +29,7 @@ brew "watchman"
 brew "ykman"
 brew "pinentry-mac"
 
-# Coding agents
-cask "claude-code@latest"
+# Coding agents (Claude Code uses its native installer in setup.zsh, which auto-updates)
 cask "codex"
 
 # Apps
