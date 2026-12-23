@@ -164,11 +164,10 @@ either your own or someone else's pull request. Opening it publishes nothing;
 ## Pre-mark Low-Value Files (Herdr, default on)
 
 Right after launching a Herdr pane, and before telling the user it is open,
-mark the low-value files as reviewed so the user lands on the production
-files. By default these are test files (anything under a `tests/` folder,
-`test_*.py`, `*_test.*`, `*.test.*`) and lock files (`*.lock`,
-`package-lock.json`). The local overrides file can add patterns, such as
-generated or build files. Skip this only when the user asks for the
+mark the low-value files as reviewed so the user lands on the files worth
+reading. By default these are lock files only (`*.lock`, `package-lock.json`,
+`pnpm-lock.yaml`). Leave test files unmarked: the user reviews them. The local
+overrides file can add patterns, such as generated or build files. Skip this only when the user asks for the
 untouched pane, or names a different set to pre-mark. The CLI has no mark command (`tuicr review` only lists, adds,
 deletes and clears comments), so drive the TUI by keystrokes:
 
@@ -183,12 +182,12 @@ deletes and clears comments), so drive the TUI by keystrokes:
    current file's reviewed mark and leaves the cursor on it. Quote the
    braces for zsh: `herdr pane send-keys <PANE_ID> '}' r '}' r`.
 4. Walk the list with "next, mark" pairs, skipping files that are already
-   marked (`r` would unmark them) and skipping production files with a
+   marked (`r` would unmark them) and skipping files to review with a
    bare `}`. Send at most ~10 pairs per command, then `herdr pane read`
    and check the `Files · N/M` count and the current-file header before
    the next batch. A mismatch means a stray keystroke: fix the position
    with `{`/`}` and the mark with `r`.
-5. Finish with the cursor on the first unmarked production file and tell
+5. Finish with the cursor on the first unmarked file and tell
    the user which files remain.
 
 Only send keys while the pane is idle. Your keys share the user's input
