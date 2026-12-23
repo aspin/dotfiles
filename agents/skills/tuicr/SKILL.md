@@ -161,6 +161,10 @@ Pull request mode (`tuicr pr <number-or-url>`) has native carry-forward for
 either your own or someone else's pull request. Opening it publishes nothing;
 `:submit` is a separate action and requires user authorization.
 
+Tell the user to close tuicr with `:wq`, never `:q`: up to at least 0.31.0, `:q`
+discards reviewed marks unless the saved session holds comments. `:w` saves
+without closing.
+
 ## Pre-mark Low-Value Files (Herdr, default on)
 
 Right after launching a Herdr pane, and before telling the user it is open,
@@ -194,8 +198,8 @@ Only send keys while the pane is idle. Your keys share the user's input
 stream: a key of theirs between `}` and `r` marks the wrong file, and if
 they are typing a comment your keys become comment text. If the user says
 they are in the pane, stop and resume when they say they are done. Marks
-live in the session file, not the terminal, so a wrecked pane can be quit with
-`:q` and reopened on the same scope without losing them. On a new scope, the
+are unsaved until `:w`, so send `:w` once pre-marking is done. A wrecked pane can
+then be closed and reopened on the same scope without losing them. On a new scope, the
 carry-forward helper runs before this pre-marking step. Skip its restored marks.
 
 ## Reconstruct The Diff
@@ -358,21 +362,21 @@ comments are unavailable.
 cmux:
 
 - Switch panes: click the pane, or `cmux focus-pane --pane <ref>`
-- Close tuicr: enter `:q`; the pane closes itself. Force it with `cmux close-surface --surface <ref>`
+- Close tuicr: enter `:wq`; the pane closes itself. Force it with `cmux close-surface --surface <ref>`
 - List panes: `cmux list-panes`
 - Read a pane without focusing it: `cmux read-screen --surface <ref>`
 
 tmux:
 
 - Switch panes: `Ctrl-b` then arrow keys
-- Close tuicr: enter `:q`
+- Close tuicr: enter `:wq`
 - Resize panes: `Ctrl-b` then `Ctrl-arrow`
 - Zoom pane: `Ctrl-b` then `z`
 
 zellij:
 
 - Switch panes: `Alt` + arrow keys
-- Close tuicr: enter `:q`
+- Close tuicr: enter `:wq`
 - Resize panes: `Ctrl-n`, then arrow keys
 - Toggle fullscreen: `Alt-f`
 - Cycle stacked panes: `Alt` + `[` / `]`
@@ -380,7 +384,7 @@ zellij:
 Herdr:
 
 - Select a pane: click it in the Herdr UI
-- Close tuicr: enter `:q`; the wrapper then closes the review pane
+- Close tuicr: enter `:wq`; the wrapper then closes the review pane
 
 ## Error Handling
 
