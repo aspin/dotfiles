@@ -89,7 +89,7 @@ gh api repos/{owner}/{repo}/issues/<N>/comments --paginate --jq '[.[] | select(.
 
 - During local iteration, create a separate review checkpoint commit without
   automatically pushing. Local/tuicr review does not count as GitHub PR interaction.
-- At publication, apply monitor-pr Step 5: inspect all three activity sources
+- At publication, inspect all three activity sources
   **since the latest published commit**, rather than using all-history counts.
   New non-author human interaction means one new revision commit and a plain push.
   Without new human interaction, fold local checkpoints into the latest published
