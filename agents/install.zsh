@@ -38,6 +38,12 @@ done
 
 link claude/statusline.sh ~/.claude/statusline.sh
 
+# Scripts are linked one by one so other dotfiles repos can add their own next to them
+[[ -L ~/.claude/scripts ]] && rm ~/.claude/scripts
+for script in claude/scripts/*; do
+  link $script ~/.claude/scripts/${script:t}
+done
+
 # Wire the hooks up only on a fresh machine; never overwrite existing settings
 if [[ ! -e ~/.claude/settings.json ]]; then
   cp claude/settings.json ~/.claude/settings.json

@@ -94,6 +94,25 @@ command:
    Confirm the pane shows a fresh prompt with another `herdr pane read`, then rerun
    `herdr agent start`.
 
+   **Reopening a closed session.** When the user asks to reopen or resume an earlier
+   session, resume it instead of starting fresh. Find its id by the title it was renamed
+   to (Codex: `codex resume` lists past sessions):
+   ```
+   grep -rl '"customTitle":"<NAME>"' <HOME>/.claude/projects --include=*.jsonl
+   ```
+   Write `<HOME>` out in full. The file name is the session id. Create the tab in the session's original working
+   directory, then pass the id through:
+   ```
+   herdr agent start <NAME> --kind claude --pane <PANE_ID> --timeout 60000 -- --resume <SESSION_ID>
+   ```
+   A resumed session keeps its title, so skip step 5.
+
+   **Wait for an empty input box before prompting.** `herdr agent start` can return
+   before a resumed session has finished loading its conversation, and prompts sent then
+   are dropped. Run `herdr pane read <PANE_ID>` and send prompts only once the input
+   box at the bottom is empty and the old conversation is shown. After seeding, read the
+   pane again to confirm the prompt landed and the session is working.
+
 5. **Rename the session to match the tab** by submitting the literal slash command as its
    own prompt (both Claude Code and Codex have `/rename`):
    ```
@@ -133,3 +152,7 @@ command:
 - Verify anytime with `herdr agent list` — the new session shows `terminal_title` = `<NAME>`.
 - `herdr agent start` requires the pane to be at a fresh shell prompt; a tab created in
   step 3 satisfies this.
+
+## Local overrides
+
+If `~/.agents/skills-work/herdr-spawn.md` exists, read it and apply it as additional rules for this skill; where it conflicts with the text above, it wins.
