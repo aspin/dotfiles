@@ -112,6 +112,20 @@ git branch -d <feature-branch>
 
 ### Option 2: Push and Create PR
 
+Squash the branch into one commit before its first push, so the initial
+review reads as a single change. Working commits stay local. Write the
+message for the whole change, and check the squash altered nothing:
+
+```bash
+git rev-parse HEAD                     # note as <old-head>
+git reset --soft <merge-base with base-branch>
+git commit
+git diff --quiet <old-head> HEAD       # must exit 0
+```
+
+Once someone else has reviewed the PR, add new commits instead of
+rewriting the ones they read.
+
 ```bash
 git push -u origin <feature-branch>
 # From a detached HEAD, name the new branch on the remote:
