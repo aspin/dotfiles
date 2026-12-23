@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Link skills into ~/.claude and ~/.agents, and Claude hooks into ~/.claude. Re-runnable.
+# Link skills into ~/.claude and ~/.agents, and Claude hooks and status line into ~/.claude. Re-runnable.
 # Anything real in the way is moved to ~/.dotfiles-backup/<timestamp>/ first.
 
 set -e
@@ -36,9 +36,11 @@ for hook in claude/hooks/*.py; do
   link $hook ~/.claude/hooks/${hook:t}
 done
 
+link claude/statusline.sh ~/.claude/statusline.sh
+
 # Wire the hooks up only on a fresh machine; never overwrite existing settings
 if [[ ! -e ~/.claude/settings.json ]]; then
   cp claude/settings.json ~/.claude/settings.json
 else
-  echo "~/.claude/settings.json exists; merge the hooks from claude/settings.json by hand"
+  echo "~/.claude/settings.json exists; merge the hooks and statusLine from claude/settings.json by hand"
 fi
