@@ -2,6 +2,8 @@
 " #                PLUGINS                 #
 " ##########################################
 
+let mapleader = " "
+
 call plug#begin('~/.vim/plugged')
 
 " Themes

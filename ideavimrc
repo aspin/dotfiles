@@ -1,6 +1,8 @@
 " action list
 " https://gist.github.com/zchee/9c78f91cc5ad771c1f5d
 
+let mapleader = " "
+
 set NERDTree
 set ideajoin
 
@@ -23,8 +25,24 @@ nnoremap <Leader>ee :action editRunConfigurations<CR>
 
 nnoremap <Leader>s :action SelectIn<CR>
 
-:command Annotate :action Annotate
-:command Anno :action Annotate
-:command AskAI :action AIAssistant.ToolWindow.ShowOrFocus
+" code navigation, same keys as vimrc
+nnoremap <Leader>jd :action GotoDeclaration<CR>
+nnoremap <Leader>jr :action FindUsages<CR>
+nnoremap <Leader>jb :action GotoImplementation<CR>
+
+" docs, file outline
+nnoremap K :action QuickJavaDoc<CR>
+nnoremap <Leader>o :action FileStructurePopup<CR>
+
+:command! Annotate :action Annotate
+:command! Anno :action Annotate
+:command! AskAI :action AIAssistant.ToolWindow.ShowOrFocus
 
 nnoremap <Leader>ai :AskAI<CR>
+
+" add a code note for an agent (JetBrains Air)
+nmap <Leader>c V<Action>(Air.CodeNotes.CreateNote)
+xmap <Leader>c <Action>(Air.CodeNotes.CreateNote)
+
+" delete the Air note on the current line (External Tool, see jetbrains/README.md)
+nmap <Leader>x <Action>(Tool_External Tools_Delete Air note)
