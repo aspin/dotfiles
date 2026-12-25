@@ -39,3 +39,5 @@ $ vi ~/.vimrc
 ```
 
 **Agent skills (Claude Code and Codex):** see `agents/README.md`. **Claude Code hooks:** see `claude/README.md`.
+
+**JetBrains External Tools:** see `jetbrains/README.md`.

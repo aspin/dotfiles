@@ -1,0 +1,9 @@
+<toolSet name="External Tools">
+  <tool name="Delete Air note" description="Deletes the Air code note on the current line" showInMainMenu="false" showInEditor="false" showInProject="false" showInSearchPopup="false" disabled="false" useConsole="false" showConsoleOnStdOut="false" showConsoleOnStdErr="false" synchronizeAfterRun="false">
+    <exec>
+      <option name="COMMAND" value="/usr/bin/python3" />
+      <option name="PARAMETERS" value="-B &quot;$USER_HOME$/.claude/skills/air-notes/air_notes.py&quot; --project &quot;$ProjectFileDir$&quot; delete-at &quot;$FilePathRelativeToProjectRoot$&quot; $LineNumber$" />
+      <option name="WORKING_DIRECTORY" value="$ProjectFileDir$" />
+    </exec>
+  </tool>
+</toolSet>

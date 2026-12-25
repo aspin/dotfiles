@@ -41,7 +41,7 @@ rm -rf ~/powerline-fonts
 for file in $(ls ./)
 do
   case "$file" in
-    *zsh|*.sh|*.md|Brewfile|LICENSE|preferences|agents|claude|codex|herdr|tuicr) ;;
+    *zsh|*.sh|*.md|Brewfile|LICENSE|preferences|agents|claude|codex|herdr|jetbrains|tuicr) ;;
     *)
       rm -f ~/.$file
       ln -s `pwd`/$file ~/.$file
@@ -54,6 +54,9 @@ ln -sf `pwd`/.gitconfig.aspin ~/.gitconfig.aspin
 
 # Agent skills (Claude Code and Codex) and Claude Code hooks
 ./agents/install.zsh
+
+# JetBrains External Tools; ideavimrc maps keys to them
+./jetbrains/install.zsh
 
 # herdr: sidebar rows, agent resume, keys. The Claude integration adds the hook that
 # reports session ids, which herdr needs to resume agents after a restart.
