@@ -27,6 +27,9 @@ Give each session a **short descriptive name** for its task.
   a Codex session; otherwise start Claude Code regardless of which harness you are.
 - **cwd** (optional) — defaults to the current session's working directory. Pass another
   path (e.g. a worktree) when the task lives elsewhere.
+- **Browser** (optional, Claude Code only) — turn on Claude in Chrome when the task needs a
+  browser: building or checking web UI, testing in the browser, or using a website. Decide
+  from the task; the user doesn't have to ask. Leave it off otherwise.
 
 ## Target session (confirm before Step 1)
 
@@ -76,8 +79,10 @@ command:
 4. **Start the interactive session** in that pane:
    ```
    herdr agent start <NAME> --kind claude --pane <PANE_ID>
+   herdr agent start <NAME> --kind claude --pane <PANE_ID> -- --chrome
    herdr agent start <NAME> --kind codex --pane <PANE_ID> -- --no-daemon
    ```
+   Use the `--chrome` form when the task needs a browser (see Inputs).
    Codex needs `--no-daemon`: by default its shell commands run under a shared app-server
    daemon that lacks the pane's `HERDR_ENV`, so herdr-aware tools (the tuicr wrapper) fail.
    This returns once the agent is detected and ready for input (it waits up to 30s;
@@ -105,6 +110,7 @@ command:
    ```
    herdr agent start <NAME> --kind claude --pane <PANE_ID> --timeout 60000 -- --resume <SESSION_ID>
    ```
+   Add `--chrome` after the session id if the work needs a browser.
    A resumed session keeps its title, so skip step 5.
 
    **Wait for an empty input box before prompting.** `herdr agent start` can return
@@ -143,8 +149,8 @@ command:
    herdr agent prompt <PANE_ID> "<the coding task>"
    ```
 
-8. **Report** the tab name, `tab_id`, `pane_id`, which harness is running, and (if
-   seeded) that it's working on the task.
+8. **Report** the tab name, `tab_id`, `pane_id`, which harness is running, whether
+   Chrome is on, and (if seeded) that it's working on the task.
 
 ## Notes
 
