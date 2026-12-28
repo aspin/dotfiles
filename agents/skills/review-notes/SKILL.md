@@ -16,11 +16,12 @@ Always check both. Below, "note" means either kind.
 
 ## 1. Read the notes
 
-Run from the root of the checkout the user is reviewing:
+Run from the root of the checkout the user is reviewing. `<HOME>` is the home folder and `<REPO>`
+the checkout's root, both written out in full: shell hooks may reject `~` and `$VAR`.
 
 ```bash
-python3 -B ~/.claude/skills/review-notes/air_notes.py list
-tuicr review list --repo "$PWD"
+python3 -B <HOME>/.claude/skills/review-notes/air_notes.py list
+tuicr review list --repo <REPO>
 ```
 
 **Air:** `text` is what the user wrote. `anchor` says where: `file`, `startLine` and `endLine`
@@ -31,7 +32,7 @@ none is, use the most recently updated one whose `anchor` is the current branch.
 active, read each. Skip a session whose `comment_count` is 0. Then:
 
 ```bash
-tuicr review comments --repo "$PWD" --session <slug>
+tuicr review comments --repo <REPO> --session <slug>
 ```
 
 `content` is what the user wrote, and `path`, `start_line` and `end_line` say where. `side` is `old`
@@ -58,8 +59,8 @@ and `--repo <folder>` for tuicr. A tuicr comment is only visible once saved, so 
 Delete by ID, only after the change is made and checked or the answer is written:
 
 ```bash
-python3 -B ~/.claude/skills/review-notes/air_notes.py delete <id> <id>
-tuicr review delete --repo "$PWD" --session <slug> --comment-id <id>
+python3 -B <HOME>/.claude/skills/review-notes/air_notes.py delete <id> <id>
+tuicr review delete --repo <REPO> --session <slug> --comment-id <id>
 ```
 
 tuicr takes one ID at a time. Both can stay open: they pick up the change within seconds.
