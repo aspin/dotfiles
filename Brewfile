@@ -28,6 +28,7 @@ brew "git-filter-repo"
 brew "watchman"
 brew "ykman"
 brew "pinentry-mac"
+brew "mas"
 
 # Coding agents (Claude Code uses its native installer in setup.zsh, which auto-updates)
 cask "codex"
@@ -56,6 +57,9 @@ cask "logi-options+"
 cask "wispr-flow"
 cask "ledger-wallet"
 cask "chatgpt"
+
+# Mac App Store (sign in to the App Store first)
+mas "Amphetamine", id: 937984704 # can stay awake with the lid closed
 
 # Blocked on work machines, or installed and managed there by other means.
 unless work_machine
