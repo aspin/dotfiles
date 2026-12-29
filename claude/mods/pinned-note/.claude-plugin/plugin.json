@@ -1,6 +1,6 @@
 {
   "name": "pinned-note",
-  "version": "0.1.0",
-  "description": "Keeps a note from a file in a pane beside the chat, and points out what changes in it",
+  "version": "0.2.0",
+  "description": "Gives each session its own note in a pane beside the chat, which Claude writes when asked to pin something",
   "types": "./types/index.d.ts"
 }
