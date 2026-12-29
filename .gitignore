@@ -1,2 +1,3 @@
 vim/plugged/**
 __pycache__/
+claude/mods/*/.claude-plugin/types/

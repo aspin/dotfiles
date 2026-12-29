@@ -1,4 +1,4 @@
-# Claude Code hooks and status line
+# Claude Code hooks, mods and status line
 
 `hooks/`: PreToolUse guards for Bash calls that keep commands simple enough to auto-approve.
 Each blocked call explains why on stderr.
@@ -18,7 +18,11 @@ from branch names. To hide Claude Code's own PR badge, turn off "Show PR status 
 `scripts/pin-session-pr.sh <N>`: pins the current session to PR `N` for the status line.
 With `CLAUDE_SESSION_REGISTRY_URL` set, it also registers the pin with that local service.
 
-`../agents/install.zsh` symlinks the hooks into `~/.claude/hooks`, the scripts into
-`~/.claude/scripts` and the status line into `~/.claude`. It also copies `settings.json`, which wires them up, but only when
+`mods/pinned-note`: shows `~/.claude/pinned-note.md` in a pane beside the chat, with a pop-up when
+the note changes. The pane opens by itself in a wide terminal; `/pinned` opens it at any width.
+The note itself isn't tracked here. Run the tests with `claude plugin test claude/mods/pinned-note`.
+
+`../agents/install.zsh` symlinks the hooks into `~/.claude/hooks`, the mods into
+`~/.claude/skills`, the scripts into `~/.claude/scripts` and the status line into `~/.claude`. It also copies `settings.json`, which wires them up, but only when
 `~/.claude/settings.json` doesn't exist yet. Otherwise it prints a reminder to merge the
 `hooks` and `statusLine` blocks by hand.

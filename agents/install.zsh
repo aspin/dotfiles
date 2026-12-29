@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Link skills into ~/.claude and ~/.agents, and Claude hooks and status line into ~/.claude. Re-runnable.
+# Link skills into ~/.claude and ~/.agents, and Claude hooks, mods and status line into ~/.claude. Re-runnable.
 # Anything real in the way is moved to ~/.dotfiles-backup/<timestamp>/ first.
 
 set -e
@@ -34,6 +34,11 @@ pyenv exec python codex/merge-config.py codex/config.toml
 
 for hook in claude/hooks/*.py; do
   link $hook ~/.claude/hooks/${hook:t}
+done
+
+# Claude Code loads a mod linked into its skills folder in every session
+for mod in claude/mods/*(/); do
+  link $mod ~/.claude/skills/${mod:t}
 done
 
 link claude/statusline.sh ~/.claude/statusline.sh
