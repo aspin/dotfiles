@@ -6,7 +6,8 @@ description: Use when the user types /close or asks to close out, wrap up or cle
 # close
 
 Close out finished work: the worktree, its branches and, when the session runs in herdr,
-the session itself. Run this only when the user asks for it, never on your own.
+the session itself. Run this only when the user asks for it, or as the last step of
+`open-and-merge-pr`, never on your own.
 
 Remove a worktree only when its PR is merged and nothing in it is left over. If a check
 fails, stop, report which one and why, and remove nothing. Never use `--force`.
@@ -105,7 +106,11 @@ session. Keep it short:
 - loops stopped
 - any follow-up still open, and anything left alone and why
 
-If the session runs in herdr, close the tab when this pane is its only pane (`pane_count`
+Never close a session named `main`: it is the user's primary session and outlives any one
+branch. Its name is `terminal_title_stripped` in `herdr pane current`. For it, stop after the
+report.
+
+Otherwise, if the session runs in herdr, close the tab when this pane is its only pane (`pane_count`
 1 in `herdr tab list`), else close just the pane:
 
 ```bash
